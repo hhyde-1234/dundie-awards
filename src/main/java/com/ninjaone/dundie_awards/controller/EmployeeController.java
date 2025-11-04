@@ -5,9 +5,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import com.ninjaone.dundie_awards.model.Activity;
 import com.ninjaone.dundie_awards.model.Employee;
 import com.ninjaone.dundie_awards.repository.ActivityRepository;
 import com.ninjaone.dundie_awards.repository.EmployeeRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,6 +27,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 @RequestMapping()
 public class EmployeeController {
+//    Logger logger = LoggerFactory.getLogger(EmployeeController.class);
 
     @Autowired
     private EmployeeRepository employeeRepository;
@@ -53,6 +57,7 @@ public class EmployeeController {
         if (optionalEmployee.isPresent()) {
             return ResponseEntity.ok(optionalEmployee.get());
         } else {
+//            logger.info("No employee found for id: {}", id);
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
     }
@@ -89,4 +94,18 @@ public class EmployeeController {
         response.put("deleted", Boolean.TRUE);
         return ResponseEntity.ok(response);
     }
+//
+//    // get all activities
+//    @GetMapping("/activities")
+//    @ResponseBody
+//    public List<Activity> getAllActivities() {
+//        return activityRepository.findAll();
+//    }
+//
+//    // create activity rest api
+//    @PostMapping("/activities")
+//    @ResponseBody
+//    public Activity createActivity(@RequestBody Activity activity) {
+//        return activityRepository.save(activity);
+//    }
 }
